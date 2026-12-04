@@ -1,0 +1,19 @@
+name: Workflow Control Execution
+on:
+  workflow_dispatch:
+jobs:
+  apenas-main:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Run main workflow
+        uses: ./.github/workflows/main.yml
+        with:
+          NUMBER: "1"
+          STRING: "Hello, World!"
+          FALSO: "false"
+          VERDADEIRO: "true"
+          LISTA: "[1, 2, 3]"
