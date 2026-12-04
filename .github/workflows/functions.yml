@@ -30,10 +30,13 @@ on:
                 options:
                     - option1
                     - option2
+                    - option3
 jobs:
     functions:
         runs-on: ubuntu-latest
         steps:
+            - name: checkout
+              uses: actions/checkout@v3
             - name: function_contains
               run: echo "${{ contains(fromJSON(inputs.lista), 2) }}"
             - name: function_startsWith
@@ -49,6 +52,6 @@ jobs:
             - name: function_fromJSON
               run: echo "${{ fromJSON(toJSON(fromJSON(inputs.lista))) }}"
             - name: function_hashFiles
-              run: echo "${{ hashFiles('**/*.yml') }}"
+              run: echo "${{ hashFiles('./README.md') }}"
             - name: function_case
               run: echo "${{ case(inputs.escolha == 'option1', 'Você escolheu a opção 1', inputs.escolha == 'option2', 'Você escolheu a opção 2',  'Escolha inválida') }}"
