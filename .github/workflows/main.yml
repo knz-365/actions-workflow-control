@@ -9,7 +9,7 @@ env:
     STRING: "Hello, World!"
     FALSO: false
     VERDADEIRO: true
-    LISTA: [1, 2, 3]
+    LISTA: 1, 2, 3
 
 jobs:
     operators:
