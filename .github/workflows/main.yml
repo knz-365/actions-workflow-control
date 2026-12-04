@@ -24,4 +24,4 @@ jobs:
             - name: operator_step
               run: echo "${{env.VERDADEIRO == true}}"
             - name: operator_step
-              run: echo "${{ env.LISTA[0] }}"
+              run: echo "${{ tojson(env.LISTA)[0] }}"
