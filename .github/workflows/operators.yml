@@ -1,0 +1,67 @@
+name: Operators
+
+on:
+  workflow_dispatch:
+
+env:
+  NUMBER: "1"
+  STRING: "Hello, World!"
+  FALSO: "false"
+  VERDADEIRO: "true"
+  LISTA: "[1, 2, 3]"
+
+jobs:
+  operators:
+    runs-on: ubuntu-latest
+    steps:
+      # Equal (==)
+      - name: operator_step_equal
+        run: echo "${{ fromJSON(env.NUMBER) == 1 }}"
+
+      # Not equal (!=)
+      - name: operator_step_not_equal
+        run: echo "${{ fromJSON(env.NUMBER) != 1 }}"
+
+      # Greater than (>)
+      - name: operator_step_greater_than
+        run: echo "${{ fromJSON(env.NUMBER) > 0 }}"
+
+      # Greater than or equal (>=)
+      - name: operator_step_greater_than_or_equal
+        run: echo "${{ fromJSON(env.NUMBER) >= 1 }}"
+
+      # Less than (<)
+      - name: operator_step_less_than
+        run: echo "${{ fromJSON(env.NUMBER) < 2 }}"
+
+      # Less than or equal (<=)
+      - name: operator_step_less_than_or_equal
+        run: echo "${{ fromJSON(env.NUMBER) <= 1 }}"
+
+      # String comparison
+      - name: operator_step_string_equal
+        run: echo "${{ env.STRING == 'Hello, World!' }}"
+
+      # Boolean false
+      - name: operator_step_boolean_equal_false
+        run: echo "${{ fromJSON(env.FALSO) == false }}"
+
+      # Boolean true
+      - name: operator_step_boolean_equal_true
+        run: echo "${{ fromJSON(env.VERDADEIRO) == true }}"
+
+      # Array index ([])
+      - name: operator_step_list_index
+        run: echo "${{ fromJSON(env.LISTA)[0] }}"
+
+      # Logical OR (||)
+      - name: operator_step_or
+        run: echo "${{ fromJSON(env.FALSO) == false || fromJSON(env.VERDADEIRO) == true }}"
+
+      # Logical AND (&&)
+      - name: operator_step_and
+        run: echo "${{ fromJSON(env.NUMBER) == 1 && env.STRING == 'Hello, World!' }}"
+
+      # Logical NOT (!)
+      - name: operator_step_not
+        run: echo "${{ !fromJSON(env.FALSO) }}"

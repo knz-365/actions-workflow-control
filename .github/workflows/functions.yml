@@ -1,0 +1,44 @@
+name: functions
+on:
+    workflow_dispatch:
+        inputs:
+            number:
+                description: "A number input"
+                required: true
+                default: "1"
+            string:
+                description: "A string input"
+                required: true
+                default: "Hello, World!"
+            falso:
+                description: "A boolean false input"
+                required: true
+                default: "false"
+            verdadeiro:
+                description: "A boolean true input"
+                required: true
+                default: "true"
+            lista:
+                description: "A list input"
+                required: true
+                default: "[1, 2, 3]"
+jobs:
+    functions:
+        runs-on: ubuntu-latest
+        steps:
+            - name: function_contains
+              run: echo "${{ contains(fromJSON(inputs.lista), 2) }}"
+            - name: function_startsWith
+              run: echo "${{ startsWith(inputs.string, 'Hello') }}"
+            - name: function_endsWith
+              run: echo "${{ endsWith(inputs.string, 'World!') }}"
+            - name: function_format
+              run: echo "${{ format('The number is {0} and the string is {1}', fromJSON(inputs.number), inputs.string) }}"
+            - name: function_join
+              run: echo "${{ join(fromJSON(inputs.lista), '_') }}"
+            - name: function_toJSON
+              run: echo "${{ toJSON(fromJSON(inputs.lista)) }}"
+            - name: function_fromJSON
+              run: echo "${{ fromJSON(toJSON(fromJSON(inputs.lista))) }}"
+            - name: function_hashFiles
+              run: echo "${{ hashFiles('**/*.yml') }}"
