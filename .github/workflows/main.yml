@@ -1,0 +1,27 @@
+name: Operators
+on:
+    push:
+        branches:
+            - main
+    workflow_dispatch:
+env:
+    NUMBER: 1
+    STRING: "Hello, World!"
+    FALSO: false
+    VERDADEIRO: true
+    LISTA: [1, 2, 3]
+
+jobs:
+    operators:
+        runs-on: ubuntu-latest
+        steps:
+            - name: operator_step
+              run: echo "${{env.NUMBER == 1}}"
+            - name: operator_step
+              run: echo "${{env.STRING == 'Hello, World!'}}"
+            - name: operator_step
+              run: echo "${{env.FALSO == false}}"
+            - name: operator_step
+              run: echo "${{env.VERDADEIRO == true}}"
+            - name: operator_step
+              run: echo "${{ env.LISTA[0] }}"
