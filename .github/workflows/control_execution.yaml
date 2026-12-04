@@ -2,9 +2,15 @@ name: Workflow Control Execution
 on:
   workflow_dispatch:
 jobs:
-  apenas-main:
+  apenas-develop:
     runs-on: ubuntu-latest
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/develop'
+    steps:
+      - name: main_step
+        run: echo "This step runs only on the develop branch."
+  apenas-main:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     steps:
       - name: main_step
         run: echo "This step runs only on the main branch."
