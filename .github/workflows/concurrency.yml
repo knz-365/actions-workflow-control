@@ -1,0 +1,21 @@
+name: Workflow Concurrency
+run-name: "Number: ${{ github.run_number }}"
+on:
+    workflow_dispatch:
+jobs:
+    concurrency-example:
+        runs-on: ubuntu-latest
+        concurrency:
+            group: "concurrency-example"
+            cancel-in-progress: true
+        steps:
+            - name: checkout
+              uses: actions/checkout@v3
+            - name: main_step
+              run: |
+                  echo "This workflow demonstrates concurrency control."
+                  echo "Run number: ${{ github.run_number }}"
+                  echo "Run ID: ${{ github.run_id }}"
+                  echo "Run attempt: ${{ github.run_attempt }}"
+                  echo "Run started at: ${{ github.event.workflow_run.created_at }}"
+                  sleep 30
