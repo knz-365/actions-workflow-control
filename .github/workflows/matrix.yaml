@@ -8,13 +8,13 @@ jobs:
             matrix:
                 os: [ubuntu-latest, ubuntu-24.04]
                 node_version: ["26.14.0", "24.23.0"]
-    runs-on: ${{ matrix.os }}
-    steps:
-        - name: Set up Node.js
-          uses: actions/setup-node@v7
-          with:
-              node-version: ${{ matrix.node_version }}
-        - name: check node version
-          run: |
-              node -v
-              cat /etc/os-release
+        runs-on: ${{ matrix.os }}
+        steps:
+            - name: Set up Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version: ${{ matrix.node_version }}
+            - name: check node version
+              run: |
+                  node -v
+                  cat /etc/os-release
