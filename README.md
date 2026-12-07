@@ -609,10 +609,48 @@ fromJSON()  → JSON String → Data Type
 
 Entender os tipos de dados, as conversões implícitas e explícitas e os operadores lógicos é fundamental para desenvolver pipelines CI/CD previsíveis, confiáveis e de fácil manutenção.
 
-## 11. References
+## 11. Concorrência em workflows
+
+Por padrão, o GitHub Actions pode executar vários workflows e jobs em paralelo. A chave `concurrency` limita a execução a um workflow ou job por vez dentro do mesmo grupo. O campo `group` identifica o grupo no repositório. Workflows diferentes que usam o mesmo nome de grupo compartilham esse limite.
+
+| Configuração | Comportamento |
+| --- | --- |
+| `cancel-in-progress: false` (padrão) | A execução em andamento continua. Por padrão, apenas uma execução fica pendente. Uma nova execução substitui a que já estava pendente. |
+| `cancel-in-progress: true` | Uma nova execução cancela a que estiver em andamento no mesmo grupo e substitui qualquer execução pendente. |
+| `queue: max` | Até 100 execuções podem aguardar no grupo. Ao atingir esse limite, novas execuções são canceladas. Para usar essa opção, mantenha `cancel-in-progress` como `false` ou omita o campo. |
+
+### Concorrência no nível do workflow
+
+Coloque `concurrency` na raiz do YAML, no mesmo nível de `on` e `jobs`, para aplicar o limite ao workflow inteiro. Em CI, agrupar pelo nome do workflow e pela referência permite cancelar verificações obsoletas após um novo push na mesma branch. Branches diferentes formam grupos independentes.
+
+```yaml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+```
+
+### Concorrência no nível do job
+
+Coloque `concurrency` dentro de `jobs.<job_id>` para aplicar o limite ao job. O exemplo do repositório usa um grupo fixo, então o job `concurrency-example` disputa o mesmo grupo em todas as branches. [Workflow Concurrency](.github/workflows/concurrency.yml)
+
+```yaml
+jobs:
+  concurrency-example:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: "concurrency-example"
+      cancel-in-progress: true
+    steps:
+      - run: sleep 30
+```
+
+Para observar o cancelamento, abra **Actions → Workflow Concurrency** e clique em **Run workflow**. Assim que o primeiro job entrar nos 30 segundos de espera, dispare o workflow novamente. Quando o segundo job entrar no mesmo grupo, o GitHub Actions cancela o primeiro.
+
+## 12. References
 
 - [GitHub Actions — Expressions](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions)
 - [GitHub Actions — Contexts](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts)
 - [GitHub Actions — Variables](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables)
 - [GitHub Actions — Workflow Syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
 - [GitHub Actions — Matrix Strategy](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations)
+- [GitHub Actions — Controle de concorrência em workflows e jobs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)
